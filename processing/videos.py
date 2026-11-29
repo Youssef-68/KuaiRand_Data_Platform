@@ -96,7 +96,7 @@ def cast_columns(raw_df, target_schema):
         elif isinstance(data_type, DateType):
             df = df.withColumn(
                 column,
-                F.to_date(raw_column, "yyyy-MM-dd")
+                F.expr(f"try_to_date(`raw_{column}`, 'yyyy-MM-dd')")
             )
 
         else:
